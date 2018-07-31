@@ -2,10 +2,15 @@ Datmo allows GPU tasks to be ran IF you have nvidia-docker-2 installed.
 
 Here's a quick guide using an AWS Community AMI as the starting point.
 
-1. Start by launching a new machine from this image. `Deep Learning AMI (Ubuntu) Version 9.0 (ami-33f9e753)`
-- Select a g2 server.   `g2.2xlarge` was used for this tutorial
+1. (a) Start by launching a new machine from this image. `Deep Learning AMI (Ubuntu) Version 9.0 (ami-33f9e753)`
+       - Select a g2 server.   `g2.2xlarge` was used for this tutorial
 
-2. Install [docker-ce](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository)  
+    (or)
+
+   (b) For ubuntu 16.04, follow the steps in this blog, to setup CUDA version 9.0, https://yangcha.github.io/CUDA90/
+
+
+2. Install [docker-ce](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository) as follows,
 
 * For some reason `dpkq` lock files exist when you first start this AMI. These files prevent you from installing new packages.  Deleted them. 
 ```bash
@@ -38,7 +43,7 @@ sudo usermod -aG docker $USER
 exit
 
 ```
-3. Install [Nvidia Docker 2](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0))
+3. Install [Nvidia Docker 2](https://github.com/NVIDIA/nvidia-docker/wiki/Installation-(version-2.0)) as follows,
 ```
 # Add repos from  https://nvidia.github.io/nvidia-docker/
 curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | \
